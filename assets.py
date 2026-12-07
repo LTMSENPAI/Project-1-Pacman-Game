@@ -22,6 +22,11 @@ def load_assets():
     dead_img = pygame.transform.scale(
         pygame.image.load('images/ghost_images/dead.png'), (45, 45))
     
+    # Tạo hình ảnh ghost màu trắng để nhấp nháy khi sắp hết powerup
+    mask = pygame.mask.from_surface(spooked_img)
+    white_spooked_img = mask.to_surface(setcolor=(255, 255, 255, 255), unsetcolor=(0, 0, 0, 0))
+    white_spooked_img.set_colorkey((0, 0, 0))
+    
     return {
         'player': player_images,
         'blinky': blinky_img,
@@ -29,5 +34,6 @@ def load_assets():
         'inky': inky_img,
         'clyde': clyde_img,
         'spooked': spooked_img,
+        'white_spooked': white_spooked_img,
         'dead': dead_img
     }

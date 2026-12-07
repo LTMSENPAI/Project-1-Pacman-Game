@@ -1,5 +1,5 @@
 import pygame
-from config import WIDTH, HEIGHT
+from config import WIDTH, HEIGHT, SCORE_DOT, SCORE_POWERUP
 
 def draw_player(screen, player_images, player_x, player_y, direction, counter):
     """Vẽ player lên màn hình"""
@@ -79,19 +79,23 @@ def move_player(player_x, player_y, direction, turns_allowed, player_speed):
     return player_x, player_y
 
 def check_collisions(level, center_x, center_y, player_x, score, powerup, power_counter, eaten_ghosts):
-    """Kiểm tra va chạm với chấm và power pellet"""
+    """Kiểm tra va chạm với chấm và power pellet. Trả về thêm flag ate_dot, ate_power"""
     num1 = (HEIGHT - 50) // 32
     num2 = WIDTH // 30
+    ate_dot = False
+    ate_power = False
     
     if 0 < player_x < 870:
         if level[center_y // num1][center_x // num2] == 1:
             level[center_y // num1][center_x // num2] = 0
-            score += 10
+            score += SCORE_DOT
+            ate_dot = True
         if level[center_y // num1][center_x // num2] == 2:
             level[center_y // num1][center_x // num2] = 0
-            score += 50
+            score += SCORE_POWERUP
             powerup = True
             power_counter = 0
             eaten_ghosts = [False, False, False, False]
+            ate_power = True
     
-    return score, powerup, power_counter, eaten_ghosts
+    return score, powerup, power_counter, eaten_ghosts, ate_dot, ate_power
